@@ -30,6 +30,13 @@ print("\nscore de cada documento:")
 for i, score in enumerate(index.scores(query)):
     print(f"  doc {i:>2}: {score:.3f}")
 
-print("\nranking (top 3):")
-for i, score in index.search(query, top_k=3):
-    print(f"  {score:.3f}  doc {i:>2}: {documents[i][:70]}...")
+print("\nranqueamento = ordenar os pares (documento, score) pelo score:")
+pairs = list(enumerate(index.scores(query)))
+ranking = sorted(pairs, key=lambda p: p[1], reverse=True)
+for rank, (i, score) in enumerate(ranking[:3], start=1):
+    print(f"  {rank}º -> doc {i:>2} (score {score:.3f})")
+
+print("\nmesmo resultado com index.search (a função search_tfidf da aula):")
+print("top 10 por score de similaridade:")
+for i, score in index.search(query, top_k=10):
+    print(f"  documento {i:>2} ({score:.3f}): {documents[i][:60]}...")

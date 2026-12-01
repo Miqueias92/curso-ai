@@ -24,6 +24,8 @@ def _normalize(text):
     return " ".join(preprocess(text))
 ```
 
+> **Atenção:** o `" ".join` aqui existe só porque o `TfidfVectorizer` espera texto. Na prática ele "desfaz" o `word_tokenize`, já que o vectorizer vai separar as palavras de novo. Na aula o join também deixa o `print` mais fácil de ler. Em um projeto real, dá para passar o `preprocess` direto ao vectorizer (`TfidfVectorizer(tokenizer=...)`) e evitar essa ida e volta.
+
 Pré-processar a consulta do mesmo jeito que os documentos é obrigatório. Se um lado ficasse em maiúsculas ou com pontuação, os termos não casariam.
 
 ### 2. Matriz TF-IDF
@@ -179,14 +181,67 @@ print(vectorizer.idf_)                      # a "régua" de raridade
 print(matrix.toarray().round(2))            # a matriz completa
 ```
 
+## Ordenar os scores é ranquear
+
+O `cosine_similarity` devolve os scores na ordem original dos documentos. Para virar um ranking, falta ordenar:
+
+```python
+pairs = list(enumerate(scores))
+# [(0, 0.240), (1, 0.0), (2, 0.261), ..., (10, 0.268)]   (índice do documento, score)
+
+ranking = sorted(pairs, key=lambda p: p[1], reverse=True)
+# [(5, 0.279), (10, 0.268), (2, 0.261), ...]
+```
+
+- `enumerate` junta cada score ao índice do documento. Sem isso, depois de ordenar não saberíamos de qual documento é cada score.
+- `key=lambda p: p[1]` ordena pelo segundo item do par, o score. Sem a `key`, ordenaria pelo índice.
+- `reverse=True` coloca o maior score primeiro.
+
+**Essa ordenação é o ranqueamento.** A posição na lista é o *rank*: o primeiro é o documento mais relevante para a consulta, o segundo é o próximo, e assim por diante. É o que diferencia o modelo vetorial do [boolean retrieval](08-boolean-retrieval.md), que só diz "casa" ou "não casa".
+
+Documentos com score 0 também entram na lista, no final. Em um sistema de busca real eles costumam ser descartados, porque não têm nenhum termo da consulta.
+
+### A função `search_tfidf` da aula
+
+Na aula, os passos acima foram reunidos em uma função que recebe a consulta, o vectorizer e a matriz, e devolve o ranking:
+
+```python
+def search_tfidf(query, vectorizer, tfidf_matrix):
+    query_vector = vectorizer.transform([query])                       # 1. consulta -> vetor
+    similarities = cosine_similarity(tfidf_matrix, query_vector).flatten()  # 2. score por documento
+    sorted_by_index_similarities = list(enumerate(similarities))      # 3. (índice, score)
+    sorted_by_score = sorted(sorted_by_index_similarities,
+                             key=lambda p: p[1], reverse=True)         # 4. ranking
+    return sorted_by_score
+```
+
+Na aula, a função também imprime cada etapa (`print`), para você ver o vetor da consulta, os scores na ordem original e o ranking final. Ela só **devolve** a lista ranqueada. Quem decide quantos resultados mostrar é quem chama:
+
+```python
+search_similarities = search_tfidf(query=query, vectorizer=vectorizer, tfidf_matrix=tfidf_matrix)
+
+for index, score in search_similarities[:10]:       # top 10
+    print(f'documento {index}: {documents[index]}')
+```
+
+Separar assim ajuda: a função cuida de **buscar e ranquear**, e o laço cuida de **exibir**. O `[:10]` é o "top 10".
+
+O método `search` do `TfidfIndex` faz o mesmo e já recebe o `top_k`, devolvendo só os primeiros.
+
 ## Resultado
 
 ```
-ranking (top 3):
-  0.279  doc  5: Aplicações de machine learning vão desde recomendações de filmes...
-  0.268  doc 10: Mais do que encontrar padrões, o machine learning ajuda a tomar...
-  0.261  doc  2: Em vez de seguir apenas regras fixas, o machine learning descobre...
+top 10 por score de similaridade:
+  documento  5 (0.279): Aplicações de machine learning vão desde recomendações de fi...
+  documento 10 (0.268): Mais do que encontrar padrões, o machine learning ajuda a to...
+  documento  2 (0.261): Em vez de seguir apenas regras fixas, o machine learning des...
+  documento  9 (0.241): Na prática, machine learning é o motor que impulsiona muitos...
+  documento  0 (0.240): Machine learning é um campo da inteligência artificial que p...
+  documento  1 (0.000): O aprendizado de máquina dá aos sistemas a capacidade de mel...
+  ...
 ```
+
+Os cinco primeiros contêm "machine learning". Do sexto em diante o score é 0: são documentos sobre o mesmo assunto, mas sem essas palavras.
 
 Rodar: `uv run python examples/05_tfidf.py`
 

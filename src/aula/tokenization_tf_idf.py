@@ -40,11 +40,33 @@ tfidf_matrix = vectorizer.fit_transform(preprocessed_docs)
 print(tfidf_matrix)
 
 query = "machine learning"
-query_vector = vectorizer.transform([query])
 
-print('\n')
-print(query_vector)
+def search_tfidf(query, vectorizer, tfidf_matrix):
+    query_vector = vectorizer.transform([query])
 
-print('\n\n')
+    print('\n')
+    print(query_vector)
+    print('\n\n similaridade de coseno')
+    print(cosine_similarity(tfidf_matrix, query_vector).flatten())
+    
+    similarities = cosine_similarity(tfidf_matrix, query_vector).flatten()
 
-print(cosine_similarity(tfidf_matrix, query_vector).flatten())
+    sorted_by_index_similarities = list(enumerate(similarities))
+
+    print('\n\n\n similaridade sorted')
+    print(sorted_by_index_similarities)
+
+    sorted_by_score = sorted(sorted_by_index_similarities, key=lambda p: p[1], reverse=True)
+
+    print('\n\n\n score ranked')
+
+    print(sorted_by_score)
+    return sorted_by_score
+
+
+search_similarities = search_tfidf(query=query, vectorizer=vectorizer, tfidf_matrix=tfidf_matrix)
+
+print('\n\n\n top 10 por score de similaridade \n\n\n')
+
+for index, score in search_similarities[:10]:
+    print(f'documento {index}: {documents[index]}') 

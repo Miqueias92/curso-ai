@@ -53,6 +53,26 @@ cos(q, d) = ──────────────── = ─────�
 
 O valor vai de 0 (nenhum termo em comum) a 1 (mesma direção). Usar o ângulo, e não a distância, evita favorecer documentos longos: um documento duplicado dentro dele mesmo tem a mesma direção e a mesma similaridade.
 
+### Visualizando o ângulo
+
+Imagine só duas palavras como eixos (`gato` na horizontal, `peixe` na vertical). Cada texto vira uma seta saindo da origem. O cosseno olha apenas o **ângulo** entre as setas.
+
+```
+ Mesma direção        Ângulo médio         90° (nada em comum)
+ cos = 1              cos ≈ 0,7            cos = 0
+
+      ↗ d                  ↗ d                  ↑ d
+     ↗ q                  /                     │
+    ↗                    /                      │
+   ●                    ●────→ q                ●────→ q
+```
+
+- **Setas apontando para o mesmo lado:** os textos falam das mesmas palavras, na mesma proporção. Cosseno perto de 1.
+- **Setas separadas por um ângulo:** têm algumas palavras em comum. Cosseno intermediário.
+- **Setas a 90°:** nenhuma palavra em comum. Cosseno 0.
+
+O **comprimento** da seta não entra na conta. Um texto longo que repete as mesmas palavras gera uma seta maior, mas na mesma direção, e portanto a mesma similaridade.
+
 ## Exemplo completo à mão
 
 Coleção com N = 3 documentos:
