@@ -1,5 +1,17 @@
 # 09. Vector space model (modelo de espaço vetorial)
 
+> **O que é TF-IDF?**
+> Uma técnica de ponderação que transforma texto em números, dando a cada palavra um peso que indica o quanto ela importa para um documento dentro de uma coleção. O peso é alto quando a palavra aparece muito no documento (**TF**) e é rara na coleção (**IDF**). Assim, palavras que caracterizam o documento pesam mais que palavras comuns como "de" e "o".
+>
+> ```
+> peso(t, d) = TF(t, d) × IDF(t)
+>
+> TF  = quantas vezes o termo aparece no documento
+> IDF = log(N / df), o quão rara a palavra é na coleção
+> ```
+>
+> Com cada documento virando um vetor de pesos, dá para medir o quanto dois textos se parecem (similaridade do cosseno). Isso permite buscar, ranquear, agrupar e comparar documentos.
+
 ## Ideia
 
 Proposto por Gerard Salton nos anos 1970 (sistema SMART). Cada documento e cada consulta é representado como um **vetor**, com uma dimensão por termo do vocabulário. A relevância passa a ser a **proximidade** entre o vetor da consulta e o vetor do documento. O resultado é uma lista **ranqueada**, e não mais um conjunto.

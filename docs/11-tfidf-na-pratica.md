@@ -2,6 +2,8 @@
 
 O [capítulo 09](09-vector-space-model.md) mostra a teoria e uma conta à mão. Aqui o mesmo modelo roda sobre 11 frases sobre machine learning, usando `TfidfVectorizer` e `cosine_similarity` do scikit-learn.
 
+> **Lembrete:** TF-IDF é uma técnica que dá a cada palavra um peso, alto quando ela aparece muito no documento (TF) e é rara na coleção (IDF). Definição completa no [capítulo 09](09-vector-space-model.md).
+
 Código da aula original: [`src/aula/tokenization_tf_idf.py`](../src/aula/tokenization_tf_idf.py).
 Versão estruturada: [`src/curso_ia/retrieval/tfidf.py`](../src/curso_ia/retrieval/tfidf.py) e [`examples/05_tfidf.py`](../examples/05_tfidf.py).
 

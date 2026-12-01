@@ -26,11 +26,14 @@ def preprocess(text):
     # remove palavras não alfnumerios
     return [word for word in tokens if word.isalnum()]
 
-
+# aqui " ".join é apenas a título de exemplo, para a leitura do print ficar mais simples
+# mas na prática " ".join() estaria "revertendo" o word_tokenize, e não faria sentido usar
 preprocessed_docs = [" ".join(preprocess(doc)) for doc in documents]    
 
 print(preprocessed_docs)
 print('\n\n\n')
+
+# TFIDF
 vectorizer = TfidfVectorizer()
 tfidf_matrix = vectorizer.fit_transform(preprocessed_docs)
 
