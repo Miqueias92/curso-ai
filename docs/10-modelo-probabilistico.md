@@ -139,3 +139,7 @@ Os valores padrão (1,2 e 0,75) funcionam bem na maioria dos casos. Ajuste com u
 - [Robertson e Zaragoza (2009): The Probabilistic Relevance Framework: BM25 and Beyond](https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf)
 - [Robertson e Spärck Jones (1976): Relevance weighting of search terms](https://asistdl.onlinelibrary.wiley.com/doi/10.1002/asi.4630270302)
 - [Elasticsearch: Practical BM25 (artigo sobre o ajuste de k1 e b)](https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables)
+
+---
+
+[← ANTERIOR: 09. Vector space model (modelo de espaço vetorial)](09-vector-space-model.md) &nbsp;|&nbsp; [PRÓXIMO: 11. TF-IDF na prática (scikit-learn) →](11-tfidf-na-pratica.md)

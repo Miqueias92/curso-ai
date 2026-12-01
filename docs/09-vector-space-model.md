@@ -121,3 +121,7 @@ Um modelo booleano com `gato OR peixe` retornaria D1 e D2 sem dizer qual é melh
 - [Manning et al.: Tf-idf weighting](https://nlp.stanford.edu/IR-book/html/htmledition/tf-idf-weighting-1.html)
 - [Salton, Wong, Yang (1975): A Vector Space Model for Automatic Indexing](https://dl.acm.org/doi/10.1145/361219.361220)
 - [Spärck Jones (1972): A statistical interpretation of term specificity (origem do IDF)](https://www.emerald.com/insight/content/doi/10.1108/eb026526/full/html)
+
+---
+
+[← ANTERIOR: 08. Boolean retrieval (recuperação booleana)](08-boolean-retrieval.md) &nbsp;|&nbsp; [PRÓXIMO: 10. Probabilistic retrieval model (modelo probabilístico) →](10-modelo-probabilistico.md)

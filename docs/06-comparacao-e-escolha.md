@@ -31,3 +31,7 @@ documento -> sentenças -> (normalização) -> tokens -> IDs -> modelo
 ## Referências
 
 Veja [referencias.md](referencias.md).
+
+---
+
+[← ANTERIOR: 05. Tokenização subword](05-tokenizacao-subword.md) &nbsp;|&nbsp; [PRÓXIMO: 07. Sistemas de recuperação de informação →](07-sistemas-de-recuperacao.md)

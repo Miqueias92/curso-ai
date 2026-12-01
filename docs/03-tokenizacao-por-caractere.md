@@ -57,3 +57,7 @@ Existe também a tokenização por **byte** (UTF-8), com vocabulário fixo de 25
 
 - [Python: unicodedata](https://docs.python.org/3/library/unicodedata.html)
 - [Unicode Normalization Forms (UAX #15)](https://unicode.org/reports/tr15/)
+
+---
+
+[← ANTERIOR: 02. Tokenização por palavra](02-tokenizacao-por-palavra.md) &nbsp;|&nbsp; [PRÓXIMO: 04. Tokenização por sentença →](04-tokenizacao-por-sentenca.md)

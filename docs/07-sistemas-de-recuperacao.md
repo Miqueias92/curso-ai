@@ -99,3 +99,7 @@ Para listas ranqueadas, usam-se métricas que olham a posição, como **precisã
 - [Manning, Raghavan, Schütze: Introduction to Information Retrieval (livro gratuito online)](https://nlp.stanford.edu/IR-book/)
 - [Capítulo 1: Boolean retrieval e índice invertido](https://nlp.stanford.edu/IR-book/html/htmledition/boolean-retrieval-1.html)
 - [Capítulo 8: Evaluation in information retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html)
+
+---
+
+[← ANTERIOR: 06. Comparação e escolha](06-comparacao-e-escolha.md) &nbsp;|&nbsp; [PRÓXIMO: 08. Boolean retrieval (recuperação booleana) →](08-boolean-retrieval.md)

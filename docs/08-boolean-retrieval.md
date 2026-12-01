@@ -115,3 +115,7 @@ Essas limitações motivam o [modelo de espaço vetorial](09-vector-space-model.
 - [Manning et al.: Boolean retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/boolean-retrieval-1.html)
 - [Manning et al.: Processing Boolean queries](https://nlp.stanford.edu/IR-book/html/htmledition/processing-boolean-queries-1.html)
 - [PubMed: guia de busca (exemplo real de consultas booleanas)](https://pubmed.ncbi.nlm.nih.gov/help/)
+
+---
+
+[← ANTERIOR: 07. Sistemas de recuperação de informação](07-sistemas-de-recuperacao.md) &nbsp;|&nbsp; [PRÓXIMO: 09. Vector space model (modelo de espaço vetorial) →](09-vector-space-model.md)

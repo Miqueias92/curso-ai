@@ -58,3 +58,7 @@ Rodar: `uv run python examples/03_sentence.py`
 
 - [Kiss & Strunk (2006): Unsupervised Multilingual Sentence Boundary Detection (Punkt)](https://aclanthology.org/J06-4003/)
 - [NLTK: sent_tokenize](https://www.nltk.org/api/nltk.tokenize.html)
+
+---
+
+[← ANTERIOR: 03. Tokenização por caractere](03-tokenizacao-por-caractere.md) &nbsp;|&nbsp; [PRÓXIMO: 05. Tokenização subword →](05-tokenizacao-subword.md)

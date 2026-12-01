@@ -40,3 +40,7 @@ A comparação final está em [06](06-comparacao-e-escolha.md).
 - [Hugging Face: Summary of the tokenizers](https://huggingface.co/docs/transformers/tokenizer_summary)
 - [OpenAI Tokenizer (visualizador online)](https://platform.openai.com/tokenizer)
 - [Andrej Karpathy: Let's build the GPT Tokenizer (vídeo)](https://www.youtube.com/watch?v=zduSFxRajkE)
+
+---
+
+[PRÓXIMO: 02. Tokenização por palavra →](02-tokenizacao-por-palavra.md)

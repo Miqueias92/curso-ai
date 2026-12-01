@@ -205,3 +205,7 @@ Rodar: `uv run python examples/05_tfidf.py`
 - [scikit-learn: TfidfVectorizer](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html)
 - [scikit-learn: cosine_similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html)
 - [scikit-learn: Text feature extraction](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction)
+
+---
+
+[← ANTERIOR: 10. Probabilistic retrieval model (modelo probabilístico)](10-modelo-probabilistico.md) &nbsp;|&nbsp; [PRÓXIMO: Referências →](referencias.md)

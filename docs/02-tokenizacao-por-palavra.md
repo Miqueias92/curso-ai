@@ -62,3 +62,7 @@ Essas limitações motivam a tokenização por [caractere](03-tokenizacao-por-ca
 
 - [NLTK: módulo tokenize](https://www.nltk.org/api/nltk.tokenize.html)
 - [NLTK Book, capítulo 3: Processing Raw Text](https://www.nltk.org/book/ch03.html)
+
+---
+
+[← ANTERIOR: 01. O que são tokens](01-o-que-sao-tokens.md) &nbsp;|&nbsp; [PRÓXIMO: 03. Tokenização por caractere →](03-tokenizacao-por-caractere.md)

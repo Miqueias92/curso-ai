@@ -126,3 +126,7 @@ Nota: o NLTK não implementa BPE, WordPiece nem Unigram.
 - [Hugging Face NLP Course, capítulo 6](https://huggingface.co/learn/nlp-course/chapter6/1)
 - [Hugging Face: Summary of the tokenizers](https://huggingface.co/docs/transformers/tokenizer_summary)
 - [Karpathy: Let's build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE)
+
+---
+
+[← ANTERIOR: 04. Tokenização por sentença](04-tokenizacao-por-sentenca.md) &nbsp;|&nbsp; [PRÓXIMO: 06. Comparação e escolha →](06-comparacao-e-escolha.md)
